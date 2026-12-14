@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover new music, explore artists, and save your favorites with Music Discovery Hub.">
+  <title>Music Discovery Hub — Find Your Next Sound</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Music Discovery Hub home"><span class="brand-mark">♫</span><span class="brand-name">Music Discovery Hub</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#discover">Discover</a>
+      <a class="nav-link" href="#artists">Artists</a>
+      <button class="nav-favorites" id="favoritesNav" type="button">♡ <span>Favorites</span><i id="favoriteCount">0</i></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> YOUR MUSIC, YOUR NEXT OBSESSION</div>
+        <h1>Your next favorite<br>starts <span>here.</span></h1>
+        <p>Good music is always out there. Find artists that match your vibe, explore something new, and build a lineup that's all you.</p>
+        <a class="primary-button" href="#discover">Explore artists <span>↗</span></a>
+        <div class="hero-note"><div class="avatar-stack"><span>U</span><span>Y</span><span>S</span></div><span>A new sound is one click away.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract colorful music-inspired artwork">
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="art-disc"><div class="disc-inner">♫</div></div>
+        <div class="art-label label-top">TURN IT UP <span>✳</span></div>
+        <div class="art-label label-bottom">FIND YOUR FREQUENCY.</div>
+        <div class="floating-tag tag-one">NEW SOUND ↗</div><div class="floating-tag tag-two">VOL. 01</div>
+      </div>
+      <div class="hero-bottom"><span>SCROLL TO DISCOVER</span><span class="scroll-line"></span><span>01 / 03</span></div>
+    </section>
+
+    <section class="discover-section section-wrap" id="discover">
+      <div class="section-heading">
+        <div><div class="eyebrow">EXPLORE YOUR SOUND</div><h2>Pick a <span>vibe.</span></h2></div>
+        <p>From heavy rotation to something completely different.<br>There's always more to discover.</p>
+      </div>
+      <div class="genre-row" id="genreFilters" aria-label="Filter artists by genre">
+        <button class="genre-chip selected" data-genre="All" type="button">✳ All music</button>
+        <button class="genre-chip" data-genre="Hip-Hop" type="button">Hip-Hop</button>
+        <button class="genre-chip" data-genre="Rap" type="button">Rap</button>
+        <button class="genre-chip" data-genre="R&B" type="button">R&amp;B</button>
+        <button class="genre-chip" data-genre="Rock" type="button">Rock</button>
+        <button class="genre-chip" data-genre="Alternative" type="button">Alternative</button>
+      </div>
+    </section>
+
+    <section class="artists-section section-wrap" id="artists">
+      <div class="artist-heading">
+        <div><div class="eyebrow">THE STARTING LINEUP</div><h2>Artists to <span>know.</span></h2></div>
+        <div class="search-wrap"><span>⌕</span><input id="artistSearch" type="search" placeholder="Search artists or genres..." aria-label="Search artists or genres"><kbd>⌘ K</kbd></div>
+      </div>
+      <div class="results-line"><span id="resultsText">Showing all artists</span><button id="clearFilters" class="clear-button" type="button">Clear filters ↗</button></div>
+      <div class="artist-grid" id="artistGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><span>♫</span><h3>No artists found</h3><p>Try another name or choose a different genre.</p><button class="text-button" id="resetSearch" type="button">Reset search ↗</button></div>
+    </section>
+
+    <section class="artist-profile-section section-wrap" id="artistProfile" hidden aria-live="polite">
+      <button class="profile-back" id="backToArtists" type="button">← Back to artists</button>
+      <div class="profile-card">
+        <div class="profile-visual" id="profileVisual">
+          <img id="profileImage" src="" alt="" />
+          <div class="profile-visual-shade"></div>
+          <div class="profile-visual-label">ARTIST PROFILE</div>
+          <div class="profile-visual-name" id="profileVisualName"></div>
+        </div>
+        <div class="profile-content">
+          <div class="eyebrow">GET TO KNOW THE ARTIST</div>
+          <h2 id="profileName"></h2>
+          <p class="profile-description" id="profileDescription"></p>
+          <h3 class="profile-facts-heading">Quick facts</h3>
+          <dl class="profile-facts" id="profileFacts"></dl>
+          <p class="profile-note" id="profileNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="favorites-section section-wrap" id="favorites">
+      <div class="favorites-panel">
+        <div class="favorites-copy"><div class="eyebrow">MADE FOR YOUR ROTATION</div><h2>Your personal<br><span>shortlist.</span></h2><p>Keep the artists you love close. Tap the heart on any artist card and they'll show up here.</p><button class="outline-button" id="viewFavorites" type="button">View my favorites <span>♡</span></button></div>
+        <div class="favorites-preview" id="favoritesPreview"><div class="preview-icon">♡</div><strong>Your favorites live here.</strong><span>Start saving artists to build your list.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">♫</span><span class="brand-name">Music Discovery Hub</span></a><span>Made for people who always need a soundtrack.</span><a href="#home">Back to top ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
